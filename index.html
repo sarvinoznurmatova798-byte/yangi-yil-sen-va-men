@@ -136,7 +136,16 @@
     function showMessage(message) {
       document.getElementById("message").textContent = message;
     }
-  </script> <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </script> 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
+<script>
+  if (window.supabase && window.supabase.createClient) {
+    console.log("Supabase kutubxonasi yuklandi!");
+    console.log("Supabase client:", window.supabase);
+  } else {
+    console.error("Supabase kutubxonasi yuklanmadi.");
+  }
+</script> 
 </body>
 </html>
