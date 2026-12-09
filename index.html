@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yangi yil: Sen va men</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      color: #fff9e9;
+      background: linear-gradient(160deg, #092e26, #14513d, #09251f);
+      min-height: 100vh;
+    }
+    header {
+      text-align: center;
+      padding: 28px 15px;
+      border-bottom: 1px solid #d8b86b55;
+    }
+    header h1 { color: #f5d98b; margin: 0; font-size: 30px; }
+    header p { color: #e4d9bd; }
+    main { max-width: 850px; margin: auto; padding: 25px 16px; }
+    .welcome {
+      text-align: center;
+      padding: 30px 15px;
+    }
+    .welcome h2 { font-size: 32px; color: #f5d98b; }
+    .welcome p { line-height: 1.7; color: #eee5d1; }
+    .tree { text-align: center; font-size: 105px; margin: 18px 0; }
+    .buttons {
+      display: flex; justify-content: center;
+      gap: 12px; flex-wrap: wrap;
+    }
+    button {
+      border: 1px solid #e6cb83;
+      border-radius: 25px;
+      background: #e6cb83;
+      color: #173b2d;
+      padding: 13px 22px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent; color: #f5d98b;
+    }
+    .sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px; margin-top: 30px;
+    }
+    .card {
+      background: #ffffff12;
+      border: 1px solid #e6cb8355;
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+    }
+    .card .emoji { font-size: 38px; }
+    .card h3 { color: #f5d98b; }
+    .card p { color: #e8e0cf; line-height: 1.5; }
+    footer {
+      text-align: center; padding: 30px 15px;
+      color: #d9cba9; font-size: 13px;
+    }
+    #message {
+      text-align: center; margin-top: 20px;
+      color: #f5d98b; min-height: 25px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎄 Yangi yil: Sen va men</h1>
+    <p>Tilaklar, xotiralar va mo‘jizalar makoni</p>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2>Sehrli yangi yil olamiga xush kelibsiz!</h2>
+      <p>
+        Bu yerda har bir tilak — sovg‘a,
+        har bir inson — archa bezagi,
+        har bir mehrli so‘z — yangi yil mo‘jizasi.
+      </p>
+
+      <div class="tree">🎄</div>
+
+      <div class="buttons">
+        <button onclick="showMessage('Tez orada shaxsiy archangizni yaratamiz!')">
+          Mening archam
+        </button>
+        <button class="secondary"
+          onclick="showMessage('Umumiy archa tez orada ochiladi!')">
+          Umumiy archa
+        </button>
+      </div>
+
+      <div id="message"></div>
+    </section>
+
+    <section class="sections">
+      <div class="card">
+        <div class="emoji">🎁</div>
+        <h3>Tilaklar sovg‘asi</h3>
+        <p>Yaqinlaringizga chiroyli yangi yil tilaklarini yuboring.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">💌</div>
+        <h3>Men haqimda</h3>
+        <p>Do‘stlaringiz siz haqingizdagi savollarga javob berishadi.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🧦</div>
+        <h3>Eng yaxshi tilaklar</h3>
+        <p>Eng yoqimli tilaklarimizni bayram paypoqlarida saqlaymiz.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">✨</div>
+        <h3>Umumiy mo‘jiza</h3>
+        <p>Barchamiz birgalikda ulkan yangi yil archasini bezatamiz.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>❄️ Mehr ulashamiz, tilaklar yozamiz, mo‘jizalar yaratamiz. ❄️</p>
+    <p>© 2026 Yangi yil: Sen va men</p>
+  </footer>
+
+  <script>
+    function showMessage(message) {
+      document.getElementById("message").textContent = message;
+    }
+  </script>
+</body>
+</html>
