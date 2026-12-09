@@ -1,3 +1,3 @@
 
-const SUPABASE_URL = "BU_YERGA_PROJECT_URL";
-const SUPABASE_PUBLISHABLE_KEY = "BU_YERGA_PUBLISHABLE_KEY";
+const SUPABASE_URL = https://avvsmtifdlshslfayots.supabase.co/rest/v1/
+const SUPABASE_PUBLISHABLE_KEY = sb_publishable_2CQBaHFaYHNbWrOs45JRgg_5l3fZDHr
