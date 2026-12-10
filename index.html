@@ -359,11 +359,19 @@ function showResults(id){
 
 // UMUMIY ARCHA
 function renderShared(){
- document.getElementById("ornaments").innerHTML=data.polls.map(p=>
- `<span class="ornament" onclick="showResults(${p.id})" title="${esc(p.title)}">🔴</span>`).join("");
- document.getElementById("sharedPolls").innerHTML=data.polls.map(p=>
- `<div class="result"><b>${esc(p.title)}</b> · ${p.answers.length} ta javob
- <button onclick="showResults(${p.id})">Bezakni ochish</button></div>`).join("");
+  const ornaments = document.getElementById("ornaments");
+  const sharedPolls = document.getElementById("sharedPolls");
+
+  if (!ornaments || !sharedPolls) return;
+
+  ornaments.innerHTML = data.polls.map(p =>
+    `<span class="ornament" onclick="showResults(${p.id})" title="${esc(p.title)}">🔴</span>`
+  ).join("");
+
+  sharedPolls.innerHTML = data.polls.map(p =>
+    `<div class="result"><b>${esc(p.title)}</b> · ${p.answers.length} ta javob
+    <button onclick="showResults(${p.id})">Bezakni ochish</button></div>`
+  ).join("");
 }
 
 // PAYPOQLARGA SURAT
