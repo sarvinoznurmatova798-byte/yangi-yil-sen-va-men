@@ -124,5 +124,18 @@
       Bu Yangi yilni birgalikda unutilmas qilamiz. ❤️
     </p>
   </main>
+<script>
+document.querySelectorAll(".menu button").forEach((button, index) => {
+  button.addEventListener("click", () => {
+    const pages = [
+      "🎄 Shaxsiy archam",
+      "🌟 Umumiy archa",
+      "💌 Tilak yuborish",
+      "🎯 Yangi yil savollari"
+    ];
+    alert(pages[index] + " — tez orada ishga tushadi!");
+  });
+});
+</script>
 </body>
 </html>
