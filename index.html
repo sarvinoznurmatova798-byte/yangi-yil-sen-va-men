@@ -455,7 +455,7 @@ document.getElementById("wishForm").addEventListener("submit",e=>{
   text:document.getElementById("wishText").value.trim(),
   date:new Date().toLocaleDateString("uz-UZ"),replies:[]
  });
- save();e.target.reset();e.target.classList.add("hidden");renderWishes();
+ save();e.target.reset();e.target.classList.add("hidden");renderWishes();renderShared();
  alert("Tilagingiz sovg‘a sifatida qo‘shildi! 🎁");
 });
 function renderWishes(){
