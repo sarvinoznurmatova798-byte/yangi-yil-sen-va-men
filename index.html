@@ -560,6 +560,17 @@ function showResults(id){
 // UMUMIY ARCHA
 function renderShared(){
   const tree = document.getElementById("treeOrnaments");
+  const giftsBox = document.getElementById("sharedGifts");
+
+if (giftsBox) {
+  giftsBox.innerHTML = data.wishes.map((w, i) => `
+    <button
+      class="shared-gift"
+      onclick="openSharedWish(${w.id})"
+      title="Tilak ${i + 1}"
+    >🎁</button>
+  `).join("");
+}
   const oldOrnaments = document.getElementById("ornaments");
   const oldPolls = document.getElementById("sharedPolls");
 
