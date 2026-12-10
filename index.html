@@ -3,6 +3,7 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yangi yil: Sen va men</title>
 <style>
@@ -452,10 +453,54 @@ console.log("Platform:", window.Telegram?.WebApp?.platform);
   }
 }
 
+
+async function verifyTelegramUser() {
+  const tg = window.Telegram?.WebApp;
+
+  console.log("Telegram WebApp:", tg);
+  console.log("Platform:", tg?.platform);
+  console.log("InitData:", tg?.initData);
+  console.log("InitData uzunligi:", tg?.initData?.length);
+  console.log("InitDataUnsafe:", tg?.initDataUnsafe);
+
+  if (!tg || !tg.initData) {
+    console.log("Telegram ma'lumotlari hali mavjud emas.");
+    return;
+  }
+
+  tg.ready();
+
+  if (typeof supabaseClient === "undefined") {
+    console.error("Supabase client topilmadi!");
+    return;
+  }
+
+  const { data, error } =
+    await supabaseClient.functions.invoke("superhandler", {
+      body: {
+        initData: tg.initData
+      }
+    });
+
+  if (error) {
+    console.error("Tekshiruv xatosi:", error);
+    return;
+  }
+
+  console.log("Server javobi:", data);
+
+  if (data?.success) {
+    console.log("Foydalanuvchi tasdiqlandi!");
+  } else {
+    console.log("Foydalanuvchi tasdiqlanmadi.");
+  }
+}
+
 verifyTelegramUser();
+
 </script>
 </body>
 
-</body>
+
 </html>
 
