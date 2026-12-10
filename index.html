@@ -186,17 +186,48 @@ footer{text-align:center;padding:25px;color:#d9c99e}
   </div>
 </section>
 
+
 <section id="shared" class="page">
-  <div class="panel">
-    <h2>🌟 Barchamizning umumiy archamiz</h2>
-    <p>So‘rovnomalar yaratilganda ularning bezaklari shu yerda paydo bo‘ladi.</p>
-    <div class="tree">🎄</div>
-    <div id="ornaments" class="ornaments"></div>
-    <div id="sharedPolls"></div>
+  <div class="community-scene">
+    <div class="community-heading">
+      <div class="heading-icon">🌟</div>
+      <h2>Umumiy archa</h2>
+      <p>Birgalikda bezaymiz, birga nishonlaymiz! ❤️</p>
+    </div>
+
+    <div class="live-label"><span></span> Jonli ko‘rinish</div>
+
+    <div class="community-stats">
+      <div>👥 <span id="communityPeople">0</span><small>Ishtirokchilar</small></div>
+      <div>✨ <span id="communityDecor">0</span><small>Bezaklar</small></div>
+    </div>
+
+    <div class="grand-tree">
+      <div class="tree-star">⭐</div>
+      <div class="tree-crown">🎄</div>
+      <div id="treeOrnaments" class="tree-ornaments"></div>
+      <div class="tree-trunk"></div>
+      <div class="tree-gifts">🎁 🎁 🎁</div>
+    </div>
+
+    <div class="community-message">
+      ✨ Har bir tilak va har bir javob archamizga yangi nur qo‘shadi.
+    </div>
+
+    <div class="community-actions">
+      <button onclick="showPage('quiz')">📝 So‘rovnoma yaratish</button>
+      <button onclick="showPage('wishes')">💌 Tilak yuborish</button>
+    </div>
+
+    <div class="community-bottom">
+      <h3>🏆 Eng faol ishtirokchilar</h3>
+      <div id="communityLeaders"></div>
+      <h3>🎀 Archadagi barcha bezaklar</h3>
+      <div id="communityList"></div>
+    </div>
   </div>
 </section>
-</main>
-<footer>✨ Yangi yil: Sen va men — tilaklar birlashtiradi ✨</footer>
+
 
 <script>
 const KEY="senVaMenDemoV1";
