@@ -264,6 +264,32 @@ footer{text-align:center;padding:25px;color:#d9c99e}
     inset: 105px 12% 100px;
   }
 }
+.tree-gifts {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  z-index: 5;
+}
+
+.shared-gift {
+  border: none;
+  background: transparent;
+  font-size: 34px;
+  cursor: pointer;
+  padding: 2px;
+  transition: transform .2s;
+}
+
+.shared-gift:hover {
+  transform: scale(1.2);
+}
 </style>
 </head>
 <body>
