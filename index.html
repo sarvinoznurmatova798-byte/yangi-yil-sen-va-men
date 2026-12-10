@@ -530,22 +530,75 @@ function showResults(id){
  box.scrollIntoView({behavior:"smooth"});
 }
 
+
 // UMUMIY ARCHA
 function renderShared(){
-  const ornaments = document.getElementById("ornaments");
-  const sharedPolls = document.getElementById("sharedPolls");
+  const tree = document.getElementById("treeOrnaments");
+  const oldOrnaments = document.getElementById("ornaments");
+  const oldPolls = document.getElementById("sharedPolls");
 
-  if (!ornaments || !sharedPolls) return;
+  if (!tree) return;
 
-  ornaments.innerHTML = data.polls.map(p =>
-    `<span class="ornament" onclick="showResults(${p.id})" title="${esc(p.title)}">🔴</span>`
-  ).join("");
+  // Eski alohida ro‘yxatlarni tozalash
+  if (oldOrnaments) oldOrnaments.innerHTML = "";
+  if (oldPolls) oldPolls.innerHTML = "";
 
-  sharedPolls.innerHTML = data.polls.map(p =>
-    `<div class="result"><b>${esc(p.title)}</b> · ${p.answers.length} ta javob
-    <button onclick="showResults(${p.id})">Bezakni ochish</button></div>`
-  ).join("");
+  const decorations = ["🔴", "🟡", "🔵", "🟣", "🎀", "✨"];
+
+  // Archaga o‘yinchoqlar joylashtirish
+  tree.innerHTML = data.polls.map((p, i) => {
+    const left = 15 + ((i * 37) % 70);
+    const top = 8 + ((i * 23) % 75);
+    const decoration = decorations[i % decorations.length];
+
+    return `
+      <span
+        class="tree-ornament"
+        style="left:${left}%;top:${top}%"
+        onclick="showResults(${p.id})"
+        title="${esc(p.title)}"
+      >${decoration}</span>
+    `;
+  }).join("");
+
+  // Ishtirokchilarni hisoblash
+  const people = new Set();
+  const leaders = {};
+
+  data.polls.forEach(p => {
+    p.answers.forEach(a => {
+      people.add(a.name);
+      leaders[a.name] = (leaders[a.name] || 0) + 1;
+    });
+  });
+
+  const peopleBox = document.getElementById("communityPeople");
+  const decorBox = document.getElementById("communityDecor");
+  const leadersBox = document.getElementById("communityLeaders");
+  const listBox = document.getElementById("communityList");
+
+  if (peopleBox) peopleBox.textContent = people.size;
+  if (decorBox) decorBox.textContent = data.polls.length;
+
+  if (leadersBox) {
+    leadersBox.innerHTML = Object.entries(leaders)
+      .sort((a,b) => b[1] - a[1])
+      .slice(0,5)
+      .map(([name,count]) =>
+        `<div class="result">🏅 ${esc(name)} — ${count} ta javob</div>`
+      ).join("") || "Hozircha ishtirokchilar yo‘q.";
+  }
+
+  if (listBox) {
+    listBox.innerHTML = data.polls.map(p =>
+      `<div class="result">
+        🎄 ${esc(p.title)}
+        <button onclick="showResults(${p.id})">Natijalarni ko‘rish</button>
+      </div>`
+    ).join("") || "Hozircha bezaklar yo‘q.";
+  }
 }
+
 
 // PAYPOQLARGA SURAT
 function savePhoto(event,n){
