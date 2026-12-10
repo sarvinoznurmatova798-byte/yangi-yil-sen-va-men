@@ -1,217 +1,347 @@
 
-
-  
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yangi yil: Sen va men</title>
+<title>Yangi yil: Sen va men 🎄</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Georgia,serif;
- color:#fff8e8;
- background:radial-gradient(ellipse at center,#315b48,#102b22 75%);
- min-height:100vh;
- overflow-x:hidden;
-}
-button{font-family:inherit;cursor:pointer}
-#home,#room{min-height:100vh;padding:25px 16px}
-#home{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-h1{color:#f6d889;text-shadow:0 0 15px #e8bd61}
-.menu{display:grid;gap:12px;width:min(330px,100%);margin-top:25px}
-.menu button,.back{
- padding:14px;border:1px solid #d8b66c;border-radius:12px;
- background:#173e30;color:#fff2ce;font-size:17px
-}
-#room{display:none;background:linear-gradient(#102a26,#294537 65%,#172d25);position:relative}
-.back{display:block;margin:0 auto 15px}
-.room-title{text-align:center;color:#f6d889}
-.scene{
- max-width:950px;margin:20px auto;min-height:550px;
- position:relative;overflow:hidden;border:3px solid #9b7542;
- border-radius:18px;background:linear-gradient(#233e4c 0 53%,#694b36 53% 56%,#573a2b 56%);
- box-shadow:0 15px 45px #07150f
-}
-.window{
- position:absolute;top:35px;left:5%;width:28%;height:175px;
- border:9px solid #815c38;border-radius:7px;
- background:linear-gradient(#142e49,#66849a);
- overflow:hidden;box-shadow:inset 0 0 25px #b5d7e8
-}
-.window:before,.window:after{content:"";position:absolute;background:#815c38}
-.window:before{width:7px;height:100%;left:50%}
-.window:after{height:7px;width:100%;top:50%}
-.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.flake{position:absolute;top:-15px;color:white;animation:fall linear infinite;opacity:.8}
-@keyframes fall{to{transform:translateY(240px) rotate(180deg)}}
-.clock{
- position:absolute;top:25px;right:5%;padding:12px 16px;
- background:#142c24;border:2px solid #d7b46c;border-radius:12px;
- text-align:center;color:#f8dda0
-}
-#countdown{font-size:17px;font-weight:bold}
-.tree{
- position:absolute;left:38%;top:90px;width:250px;height:390px;
- text-align:center;filter:drop-shadow(0 10px 12px #101b13)
-}
-.star{font-size:48px;color:#ffe28a;text-shadow:0 0 20px gold}
-.layer{margin:-8px auto 0;width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-bottom:125px solid #145438;position:relative}
-.layer:nth-child(3){border-left-width:130px;border-right-width:130px;border-bottom-width:145px}
-.layer:nth-child(4){border-left-width:150px;border-right-width:150px;border-bottom-width:150px}
-.trunk{width:48px;height:65px;background:#70452c;margin:auto}
-.light{position:absolute;color:#ffe48b;text-shadow:0 0 12px gold;animation:twinkle 1.4s infinite alternate}
-@keyframes twinkle{to{opacity:.35;transform:scale(.7)}}
-.ornament{position:absolute;font-size:23px;cursor:pointer;z-index:3}
-.gifts{position:absolute;bottom:22px;left:34%;width:38%;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.gift{font-size:47px;cursor:pointer;filter:drop-shadow(0 5px 4px #17100b);transition:.2s}
-.gift:hover,.stock:hover{transform:scale(1.15)}
-.fireplace{
- position:absolute;right:4%;bottom:28px;width:27%;height:190px;
- background:#69442e;border:9px solid #a17b4b;border-radius:7px 7px 0 0;
- text-align:center;padding-top:15px
-}
-.fire{font-size:62px;animation:flame .5s infinite alternate;filter:drop-shadow(0 0 14px #ff9b35)}
-@keyframes flame{to{transform:scale(1.08) skewX(3deg);filter:brightness(1.4)}}
-.stockings{display:flex;justify-content:space-around;margin-top:8px}
-.stock{font-size:42px;cursor:pointer;transition:.2s}
-.floor{position:absolute;bottom:0;width:100%;height:28px;background:#3b261d}
-.modal{
- display:none;position:fixed;inset:0;background:#000b;z-index:10;
- align-items:center;justify-content:center;padding:20px
-}
-.message{
- width:min(390px,100%);background:#f8edcf;color:#493522;
- padding:25px;border-radius:16px;text-align:center;
- border:5px solid #c6a35f;box-shadow:0 10px 35px #000
-}
-.message button{background:#31563f;color:white;border:0;padding:10px 25px;border-radius:8px}
-.note{text-align:center;color:#f5d99a;font-size:14px}
-@media(max-width:600px){
- .scene{min-height:650px}
- .window{width:38%;height:135px;left:3%}
- .clock{top:20px;right:3%;font-size:12px;padding:8px}
- .tree{left:12%;top:185px;transform:scale(.78);transform-origin:top center}
- .fireplace{width:39%;right:3%;bottom:35px;height:145px}
- .fire{font-size:43px}
- .stock{font-size:30px}
- .gifts{left:3%;width:43%;bottom:35px}
- .gift{font-size:35px}
-}
+body{margin:0;background:#10271f;color:#fff5dc;font-family:Georgia,serif}
+#home{text-align:center;padding:45px 15px}
+h1{color:#f2d58e}
+.menu{display:grid;gap:12px;max-width:330px;margin:25px auto}
+button{cursor:pointer;border:1px solid #d6b66d;background:#173d2e;color:#fff1cc;padding:13px 20px;border-radius:12px;font-size:16px}
+#room{display:none;position:fixed;inset:0;background:#101b1b}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.topbar{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+.topbar button{pointer-events:auto}
+#clock{background:#142e25dd;border:1px solid #d6b66d;padding:10px;border-radius:10px;text-align:center;font-size:13px}
+#help{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#10271fdd;padding:10px 15px;border-radius:12px;text-align:center;font-size:13px;width:max-content;max-width:92%}
+#modal{display:none;position:absolute;inset:0;background:#0009;align-items:center;justify-content:center;padding:20px}
+.card{background:#f7edcf;color:#493522;padding:25px;border:4px solid #c6a35f;border-radius:16px;text-align:center;max-width:350px;width:100%}
+.card button{background:#31563f;color:white}
 </style>
 </head>
 <body>
 
 <section id="home">
- <h1>🎄 Yangi yil: Sen va men</h1>
- <p>Orzular, tilaklar va yangi yil mo‘jizalari olami!</p>
- <div class="menu">
-  <button onclick="openRoom()">🎄 Shaxsiy archam</button>
-  <button onclick="alert('Umumiy archa — keyingi bosqichda!')">🌟 Umumiy archa</button>
-  <button onclick="alert('Tilak yuborish — keyingi bosqichda!')">💌 Tilak yuborish</button>
-  <button onclick="alert('Yangi yil savollari — keyingi bosqichda!')">🎯 Yangi yil savollari</button>
- </div>
+<h1>🎄 Yangi yil: Sen va men</h1>
+<p>Sehrli yangi yil xonangizga xush kelibsiz!</p>
+<div class="menu">
+<button onclick="openRoom()">🎄 Shaxsiy archam</button>
+<button onclick="alert('Umumiy archa keyingi bosqichda!')">🌟 Umumiy archa</button>
+<button onclick="alert('Tilak yuborish keyingi bosqichda!')">💌 Tilak yuborish</button>
+<button onclick="alert('Savollar keyingi bosqichda!')">🎯 Yangi yil savollari</button>
+</div>
 </section>
 
 <section id="room">
- <button class="back" onclick="goHome()">← Bosh sahifaga</button>
- <h2 class="room-title">✨ Mening sehrli xonam ✨</h2>
- <div class="scene">
-  <div class="window"><div class="snow" id="snow"></div></div>
-  <div class="clock">
-   <div>2027-yilgacha</div>
-   <div id="countdown">Hisoblanmoqda...</div>
-  </div>
-
-  <div class="tree">
-   <div class="star">★</div>
-   <div class="layer"></div>
-   <div class="layer"></div>
-   <div class="layer"></div>
-   <div class="trunk"></div>
-   <span class="ornament" style="top:100px;left:90px" onclick="showMessage('So‘rovnoma natijasi','Sizning yangi yil natijangiz: Umid va quvonch!')">🔴</span>
-   <span class="ornament" style="top:190px;left:35px" onclick="showMessage('So‘rovnoma natijasi','Sizning javoblaringiz archa bezagiga aylandi!')">🟡</span>
-   <span class="ornament" style="top:245px;left:155px" onclick="showMessage('So‘rovnoma natijasi','Sizning orzularingiz yangi yil archasida!')">🔵</span>
-   <span class="ornament" style="top:150px;left:185px" onclick="showMessage('So‘rovnoma natijasi','Yangi yil sizga quvonch olib kelsin!')">🟣</span>
-  </div>
-
-  <div class="gifts">
-   <span class="gift" onclick="showMessage('Sizga tilak bor!','Dilnoza: Yangi yilingiz baxt va omadga to‘la bo‘lsin!')">🎁</span>
-   <span class="gift" onclick="showMessage('Sizga tilak bor!','Aziza: Barcha orzularingiz amalga oshsin!')">🎀</span>
-   <span class="gift" onclick="showMessage('Sizga tilak bor!','Do‘stingiz: Har kuningiz quvonchli o‘tsin!')">🎁</span>
-  </div>
-
-  <div class="fireplace">
-   <div class="fire">🔥</div>
-   <div class="stockings">
-    <span class="stock" onclick="showMessage('Oltin paypoq','Eng ko‘p yoqtirilgan tilaklar shu yerda bo‘ladi!')">🧦</span>
-    <span class="stock" onclick="showMessage('Qizil paypoq','Maxsus tanlangan tilaklar shu yerda bo‘ladi!')">🧦</span>
-    <span class="stock" onclick="showMessage('Yashil paypoq','Tasodifiy tanlangan tilaklar shu yerda bo‘ladi!')">🧦</span>
-   </div>
-  </div>
-  <div class="floor"></div>
- </div>
- <p class="note">🎁 Sovg‘alar, bezaklar va paypoqlarni bosib ko‘ring!</p>
+<div id="scene"></div>
+<div class="topbar">
+<button onclick="goHome()">← Bosh sahifa</button>
+<div id="clock">2027-yilgacha<br><strong id="countdown">...</strong></div>
+</div>
+<div id="help">🖱️ Sichqoncha bilan aylantiring · G‘ildirak bilan yaqinlashing · Buyumlarni bosing</div>
+<div id="modal">
+<div class="card">
+<h2 id="msgTitle">Tilak</h2>
+<p id="msgText"></p>
+<button onclick="closeMessage()">Yopish</button>
+</div>
+</div>
 </section>
 
-<div class="modal" id="modal" onclick="closeMessage(event)">
- <div class="message">
-  <h2 id="msgTitle">Tilak</h2>
-  <p id="msgText"></p>
-  <button onclick="closeMessage()">Yopish</button>
- </div>
-</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 
-<script>
-function openRoom(){
- document.getElementById("home").style.display="none";
- document.getElementById("room").style.display="block";
+const sceneElement=document.getElementById('scene');
+let scene,camera,renderer,controls,fireLight;
+let clickable=[];
+let fireObjects=[];
+let snow;
+let running=false;
+
+function addBox(w,h,d,color,x,y,z,materialOptions={}){
+ const mesh=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),
+  new THREE.MeshStandardMaterial({color,...materialOptions})
+ );
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ scene.add(mesh);
+ return mesh;
 }
-function goHome(){
- document.getElementById("room").style.display="none";
- document.getElementById("home").style.display="flex";
+
+function makeClickable(mesh,title,message){
+ mesh.userData={title,message};
+ clickable.push(mesh);
+ return mesh;
 }
-function showMessage(title,text){
- document.getElementById("msgTitle").textContent=title;
- document.getElementById("msgText").textContent=text;
- document.getElementById("modal").style.display="flex";
-}
-function closeMessage(event){
- if(!event || event.target.id==="modal"){
-  document.getElementById("modal").style.display="none";
+
+function createRoom(){
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x182e38);
+ scene.fog=new THREE.Fog(0x182e38,17,32);
+
+ camera=new THREE.PerspectiveCamera(55,window.innerWidth/window.innerHeight,0.1,100);
+ camera.position.set(0,5.5,12);
+
+ renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setSize(window.innerWidth,window.innerHeight);
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.15;
+ sceneElement.appendChild(renderer.domElement);
+
+ controls=new OrbitControls(camera,renderer.domElement);
+ controls.target.set(0,2,0);
+ controls.enableDamping=true;
+ controls.minDistance=6;
+ controls.maxDistance=19;
+ controls.maxPolarAngle=Math.PI/2.05;
+
+ // Pol va devorlar
+ addBox(14,.25,12,0x68452f,0,-.15,0);
+ addBox(14,7,.25,0x29483c,0,3.35,-5.8);
+ addBox(.25,7,12,0x203c32,-7,3.35,0);
+ addBox(.25,7,12,0x203c32,7,3.35,0);
+
+ // Pol taxtalari
+ for(let z=-5;z<6;z+=1.2){
+  addBox(13,.025,.035,0x3b261d,0,.005,z);
  }
+
+ // Deraza romi va oynalari
+ addBox(3.4,2.7,.15,0x8a613b,-3.6,4.1,-5.58);
+ const glass=addBox(3.05,2.35,.05,0x527b9a,-3.6,4.1,-5.46,{roughness:.2,metalness:.15});
+ glass.material.transparent=true;
+ glass.material.opacity=.85;
+ addBox(.08,2.35,.08,0x8a613b,-3.6,4.1,-5.38);
+ addBox(3.05,.08,.08,0x8a613b,-3.6,4.1,-5.38);
+
+ // Deraza tashqarisidagi qorli manzara
+ addBox(2.9,1,.03,0xd9e8ed,-3.6,2.95,-5.34);
+
+ // Kamin
+ addBox(3.2,2.7,.65,0x805337,3.7,1.35,-4.9);
+ addBox(2.1,1.65,.1,0x241812,3.7,1.15,-4.52);
+ addBox(3.5,.25,.85,0xa57b4b,3.7,2.78,-4.8);
+ addBox(2.3,.15,.4,0x3b261d,3.7,.35,-4.35);
+
+ // Kamin g'isht bezaklari
+ for(let i=0;i<5;i++){
+  addBox(.5,.08,.04,0xb18253,2.4+i*.62,2.35,-4.53);
+  addBox(.5,.08,.04,0xb18253,2.4+i*.62,.65,-4.53);
+ }
+
+ // Kamin alangasi
+ const fireMaterial=new THREE.MeshStandardMaterial({
+  color:0xff7625,emissive:0xff4a08,emissiveIntensity:2
+ });
+ for(let i=0;i<5;i++){
+  const flame=new THREE.Mesh(
+   new THREE.ConeGeometry(.22+Math.random()*.15,.8+Math.random()*.5,12),
+   fireMaterial.clone()
+  );
+  flame.position.set(3.15+i*.27,.85,-4.15);
+  scene.add(flame);
+  fireObjects.push(flame);
+ }
+ fireLight=new THREE.PointLight(0xff792c,3,7);
+ fireLight.position.set(3.7,1.5,-3.8);
+ scene.add(fireLight);
+
+ // Kamin ustidagi paypoqlar
+ const stockingColors=[0xb72e37,0x276c48,0xc49a32];
+ stockingColors.forEach((color,i)=>{
+  const x=2.8+i*.85;
+  const body=addBox(.35,.65,.16,color,x,3.3,-4.35);
+  makeClickable(body,'Kamin paypog‘i',
+   ['Bu paypoqda eng ko‘p yoqtirilgan tilaklar saqlanadi!',
+    'Bu paypoqda maxsus tanlangan tilaklar bo‘ladi!',
+    'Bu paypoqda omadli tasodifiy tilaklar bo‘ladi!'][i]);
+  const foot=addBox(.48,.2,.18,color,x+.08,3.05,-4.33);
+  makeClickable(foot,'Yangi yil tilagi','Bu paypoqdagi tilaklar keyin haqiqiy foydalanuvchilardan olinadi.');
+ });
+
+ // Archa tanasi
+ const trunk=new THREE.Mesh(
+  new THREE.CylinderGeometry(.28,.38,1.1,12),
+  new THREE.MeshStandardMaterial({color:0x704329})
+ );
+ trunk.position.set(-2.6,.5,-.3);
+ trunk.castShadow=true;
+ scene.add(trunk);
+
+ // Archa shoxlari
+ for(let i=0;i<4;i++){
+  const cone=new THREE.Mesh(
+   new THREE.ConeGeometry(1.35-i*.18,1.65,12),
+   new THREE.MeshStandardMaterial({color:i%2?0x17603d:0x0e5033,roughness:.9})
+  );
+  cone.position.set(-2.6,1.3+i*1.05,-.3);
+  cone.castShadow=true;
+  scene.add(cone);
+ }
+
+ // Archa yulduzi
+ const star=new THREE.Mesh(
+  new THREE.OctahedronGeometry(.38),
+  new THREE.MeshStandardMaterial({color:0xffd45f,emissive:0xb87912,emissiveIntensity:1.5})
+ );
+ star.position.set(-2.6,5.65,-.3);
+ scene.add(star);
+ makeClickable(star,'Archa yulduzi','Yangi yil sizga yangi umidlar olib kelsin!');
+
+ // Archa rangli sharlar
+ const colors=[0xffd34f,0xd43b48,0x55a9db,0xe7e5d4,0xb45bd1];
+ for(let i=0;i<22;i++){
+  const angle=i*2.4;
+  const level=.9+(i%5)*.8;
+  const radius=.5+(i%4)*.16;
+  const ball=new THREE.Mesh(
+   new THREE.SphereGeometry(.12,16,16),
+   new THREE.MeshStandardMaterial({color:colors[i%colors.length],metalness:.35,roughness:.2,emissive:colors[i%colors.length],emissiveIntensity:.2})
+  );
+  ball.position.set(-2.6+Math.cos(angle)*radius,level,-.3+Math.sin(angle)*radius);
+  scene.add(ball);
+  makeClickable(ball,'Archa bezagi','So‘rovnoma natijangiz shu yerda ko‘rinadi. Bu hozircha namuna!');
+ }
+
+ // Sovg'alar
+ const giftColors=[0xb72e37,0x1c7750,0xd5a936,0x4a66a8];
+ for(let i=0;i<4;i++){
+  const x=-3.8+i*.85;
+  const gift=addBox(.65,.55,.6,giftColors[i],x,.32,1.2);
+  makeClickable(gift,'Sizga tilak bor!',
+   ['Dilnoza: Yangi yilingiz baxt va omadga to‘la bo‘lsin!',
+    'Aziza: Barcha orzularingiz amalga oshsin!',
+    'Do‘stingiz: Har kuningiz quvonchli o‘tsin!',
+    'Sizga: Yangi yil yangi imkoniyatlar olib kelsin!'][i]);
+  addBox(.12,.58,.63,0xf4d98b,x,.32,.88);
+  addBox(.68,.12,.63,0xf4d98b,x,.32,1.2);
+ }
+
+ // Chiroqlar
+ for(let i=0;i<8;i++){
+  const bulb=new THREE.PointLight(0xffd17a,.6,3);
+  bulb.position.set(-2.6+Math.cos(i)*1.2,1.5+(i%4)*.8,-.3+Math.sin(i)*1.2);
+  scene.add(bulb);
+ }
+
+ // Qor zarrachalari
+ const snowPositions=[];
+ for(let i=0;i<500;i++){
+  snowPositions.push((Math.random()-.5)*18,Math.random()*9-1,(Math.random()-.5)*15-2);
+ }
+ const snowGeometry=new THREE.BufferGeometry();
+ snowGeometry.setAttribute('position',new THREE.Float32BufferAttribute(snowPositions,3));
+ snow=new THREE.Points(snowGeometry,new THREE.PointsMaterial({color:0xffffff,size:.055,transparent:true,opacity:.85}));
+ scene.add(snow);
+
+ // Yorug'lik
+ scene.add(new THREE.HemisphereLight(0xd9e9ff,0x55351e,2));
+ const mainLight=new THREE.DirectionalLight(0xffdfaa,2.2);
+ mainLight.position.set(-4,9,6);
+ mainLight.castShadow=true;
+ scene.add(mainLight);
+
+ // Kamin va xona yorug'ligi
+ const warmLight=new THREE.PointLight(0xffbd70,1.5,12);
+ warmLight.position.set(0,4,1);
+ scene.add(warmLight);
+
+ // Bosish
+ const raycaster=new THREE.Raycaster();
+ const pointer=new THREE.Vector2();
+ renderer.domElement.addEventListener('pointerdown',event=>{
+  const rect=renderer.domElement.getBoundingClientRect();
+  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera(pointer,camera);
+  const hits=raycaster.intersectObjects(clickable,false);
+  if(hits.length){
+   showMessage(hits[0].object.userData.title,hits[0].object.userData.message);
+  }
+ });
+
+ window.addEventListener('resize',()=>{
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+ });
+
+ running=true;
+ animate();
 }
+
+function animate(){
+ if(!running)return;
+ requestAnimationFrame(animate);
+ controls.update();
+
+ const t=performance.now()*.001;
+ fireObjects.forEach((f,i)=>{
+  f.scale.y=.8+Math.sin(t*8+i)*.22;
+  f.rotation.z=Math.sin(t*5+i)*.12;
+ });
+ fireLight.intensity=2.5+Math.sin(t*10)*.7;
+
+ const positions=snow.geometry.attributes.position;
+ for(let i=0;i<positions.count;i++){
+  let y=positions.getY(i)-.018;
+  if(y<-.5)y=8;
+  positions.setY(i,y);
+ }
+ positions.needsUpdate=true;
+
+ renderer.render(scene,camera);
+}
+
+window.openRoom=function(){
+ document.getElementById('home').style.display='none';
+ document.getElementById('room').style.display='block';
+ if(!scene)createRoom();
+};
+window.goHome=function(){
+ document.getElementById('room').style.display='none';
+ document.getElementById('home').style.display='block';
+};
+window.showMessage=function(title,message){
+ document.getElementById('msgTitle').textContent=title;
+ document.getElementById('msgText').textContent=message;
+ document.getElementById('modal').style.display='flex';
+};
+window.closeMessage=function(){
+ document.getElementById('modal').style.display='none';
+};
+
 function updateClock(){
- const target=new Date("2027-01-01T00:00:00").getTime();
- const now=new Date().getTime();
- const diff=target-now;
+ const target=new Date('2027-01-01T00:00:00').getTime();
+ const diff=target-Date.now();
  if(diff<=0){
-  document.getElementById("countdown").textContent="🎉 Yangi yil muborak!";
+  document.getElementById('countdown').textContent='Yangi yil muborak!';
   return;
  }
- const days=Math.floor(diff/86400000);
- const hours=Math.floor(diff%86400000/3600000);
- const minutes=Math.floor(diff%3600000/60000);
- const seconds=Math.floor(diff%60000/1000);
- document.getElementById("countdown").textContent=
- days+" kun "+hours+" soat "+minutes+" daq "+seconds+" son";
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor(diff%86400000/3600000);
+ const m=Math.floor(diff%3600000/60000);
+ const s=Math.floor(diff%60000/1000);
+ document.getElementById('countdown').textContent=`${d} kun ${h} soat ${m} daq ${s} son`;
 }
 setInterval(updateClock,1000);
 updateClock();
-
-const snow=document.getElementById("snow");
-for(let i=0;i<35;i++){
- const flake=document.createElement("span");
- flake.className="flake";
- flake.textContent="❄";
- flake.style.left=Math.random()*100+"%";
- flake.style.animationDuration=(3+Math.random()*5)+"s";
- flake.style.animationDelay=Math.random()*5+"s";
- flake.style.fontSize=(8+Math.random()*12)+"px";
- snow.appendChild(flake);
-}
 </script>
 </body>
 </html>
+
+
+  
+
