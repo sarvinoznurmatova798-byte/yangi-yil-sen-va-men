@@ -1,519 +1,217 @@
 
+
+  
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yangi yil: Sen va men</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Georgia, serif;
-  color: #fff8e9;
-  background: #071c18;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ color:#fff8e8;
+ background:radial-gradient(ellipse at center,#315b48,#102b22 75%);
+ min-height:100vh;
+ overflow-x:hidden;
 }
-
-button { font-family: inherit; cursor: pointer; }
-
-.home {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 25px;
-  background:
-    radial-gradient(circle at 50% 35%, #28634a, transparent 45%),
-    linear-gradient(140deg, #061b17, #123b2c, #071b18);
+button{font-family:inherit;cursor:pointer}
+#home,#room{min-height:100vh;padding:25px 16px}
+#home{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{color:#f6d889;text-shadow:0 0 15px #e8bd61}
+.menu{display:grid;gap:12px;width:min(330px,100%);margin-top:25px}
+.menu button,.back{
+ padding:14px;border:1px solid #d8b66c;border-radius:12px;
+ background:#173e30;color:#fff2ce;font-size:17px
 }
-
-.home h1 {
-  font-size: clamp(32px, 7vw, 58px);
-  color: #f6d78d;
-  margin-bottom: 8px;
+#room{display:none;background:linear-gradient(#102a26,#294537 65%,#172d25);position:relative}
+.back{display:block;margin:0 auto 15px}
+.room-title{text-align:center;color:#f6d889}
+.scene{
+ max-width:950px;margin:20px auto;min-height:550px;
+ position:relative;overflow:hidden;border:3px solid #9b7542;
+ border-radius:18px;background:linear-gradient(#233e4c 0 53%,#694b36 53% 56%,#573a2b 56%);
+ box-shadow:0 15px 45px #07150f
 }
-
-.home p { color: #e8e0c9; }
-
-.home-tree { font-size: 110px; margin: 15px; }
-
-.main-button {
-  padding: 15px 28px;
-  border: 1px solid #e6c77e;
-  border-radius: 30px;
-  background: linear-gradient(135deg, #d8ad55, #94702f);
-  color: #14251b;
-  font-size: 17px;
-  font-weight: bold;
-  margin-top: 20px;
+.window{
+ position:absolute;top:35px;left:5%;width:28%;height:175px;
+ border:9px solid #815c38;border-radius:7px;
+ background:linear-gradient(#142e49,#66849a);
+ overflow:hidden;box-shadow:inset 0 0 25px #b5d7e8
 }
-
-/* SHAXSIY XONA */
-
-.room {
-  display: none;
-  min-height: 100vh;
-  position: relative;
-  overflow: hidden;
-  padding: 20px;
-  background:
-    radial-gradient(ellipse at 50% 45%, #79513c 0%, transparent 60%),
-    linear-gradient(120deg, #271b19, #67412e 50%, #211918);
+.window:before,.window:after{content:"";position:absolute;background:#815c38}
+.window:before{width:7px;height:100%;left:50%}
+.window:after{height:7px;width:100%;top:50%}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-15px;color:white;animation:fall linear infinite;opacity:.8}
+@keyframes fall{to{transform:translateY(240px) rotate(180deg)}}
+.clock{
+ position:absolute;top:25px;right:5%;padding:12px 16px;
+ background:#142c24;border:2px solid #d7b46c;border-radius:12px;
+ text-align:center;color:#f8dda0
 }
-
-.room::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, #0007, transparent 20%, transparent 80%, #0007),
-    linear-gradient(0deg, #160e0c99, transparent 30%);
+#countdown{font-size:17px;font-weight:bold}
+.tree{
+ position:absolute;left:38%;top:90px;width:250px;height:390px;
+ text-align:center;filter:drop-shadow(0 10px 12px #101b13)
 }
-
-.room-content {
-  position: relative;
-  z-index: 2;
-  max-width: 1100px;
-  margin: auto;
+.star{font-size:48px;color:#ffe28a;text-shadow:0 0 20px gold}
+.layer{margin:-8px auto 0;width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-bottom:125px solid #145438;position:relative}
+.layer:nth-child(3){border-left-width:130px;border-right-width:130px;border-bottom-width:145px}
+.layer:nth-child(4){border-left-width:150px;border-right-width:150px;border-bottom-width:150px}
+.trunk{width:48px;height:65px;background:#70452c;margin:auto}
+.light{position:absolute;color:#ffe48b;text-shadow:0 0 12px gold;animation:twinkle 1.4s infinite alternate}
+@keyframes twinkle{to{opacity:.35;transform:scale(.7)}}
+.ornament{position:absolute;font-size:23px;cursor:pointer;z-index:3}
+.gifts{position:absolute;bottom:22px;left:34%;width:38%;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.gift{font-size:47px;cursor:pointer;filter:drop-shadow(0 5px 4px #17100b);transition:.2s}
+.gift:hover,.stock:hover{transform:scale(1.15)}
+.fireplace{
+ position:absolute;right:4%;bottom:28px;width:27%;height:190px;
+ background:#69442e;border:9px solid #a17b4b;border-radius:7px 7px 0 0;
+ text-align:center;padding-top:15px
 }
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+.fire{font-size:62px;animation:flame .5s infinite alternate;filter:drop-shadow(0 0 14px #ff9b35)}
+@keyframes flame{to{transform:scale(1.08) skewX(3deg);filter:brightness(1.4)}}
+.stockings{display:flex;justify-content:space-around;margin-top:8px}
+.stock{font-size:42px;cursor:pointer;transition:.2s}
+.floor{position:absolute;bottom:0;width:100%;height:28px;background:#3b261d}
+.modal{
+ display:none;position:fixed;inset:0;background:#000b;z-index:10;
+ align-items:center;justify-content:center;padding:20px
 }
-
-.back-button {
-  background: #173d30;
-  border: 1px solid #d8bd7b;
-  color: white;
-  border-radius: 20px;
-  padding: 10px 16px;
+.message{
+ width:min(390px,100%);background:#f8edcf;color:#493522;
+ padding:25px;border-radius:16px;text-align:center;
+ border:5px solid #c6a35f;box-shadow:0 10px 35px #000
 }
-
-.room-title {
-  text-align: center;
-  color: #f6d68c;
-  font-size: clamp(25px, 5vw, 40px);
-  text-shadow: 0 2px 12px #000;
-  margin: 15px 0;
-}
-
-/* DERAZA */
-
-.window {
-  position: absolute;
-  top: 100px;
-  right: 5%;
-  width: 230px;
-  height: 210px;
-  border: 12px solid #4b281b;
-  border-radius: 8px;
-  background: linear-gradient(#132f48, #b2cbd1);
-  box-shadow: 0 0 25px #c8e9ff66;
-  overflow: hidden;
-}
-
-.window::before, .window::after {
-  content: "";
-  position: absolute;
-  background: #583723;
-  z-index: 2;
-}
-
-.window::before {
-  width: 9px;
-  height: 100%;
-  left: 50%;
-}
-
-.window::after {
-  height: 9px;
-  width: 100%;
-  top: 50%;
-}
-
-.moon {
-  position: absolute;
-  right: 30px;
-  top: 20px;
-  font-size: 30px;
-}
-
-.snow {
-  position: absolute;
-  inset: 0;
-  color: white;
-  font-size: 17px;
-  animation: snowfall 7s linear infinite;
-}
-
-@keyframes snowfall {
-  0% { transform: translateY(-100px); }
-  100% { transform: translateY(250px); }
-}
-
-/* XONA ICHKI QISMI */
-
-.scene {
-  min-height: 510px;
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 25px;
-  padding: 20px 0 25px;
-  flex-wrap: wrap;
-}
-
-.tree-area {
-  position: relative;
-  width: 300px;
-  text-align: center;
-  filter: drop-shadow(0 12px 12px #0008);
-}
-
-.tree {
-  font-size: 220px;
-  line-height: 1.15;
-  animation: glow 3s infinite alternate;
-}
-
-@keyframes glow {
-  from { filter: drop-shadow(0 0 5px #e9c66b); }
-  to { filter: drop-shadow(0 0 25px #f6d88b); }
-}
-
-.star {
-  position: absolute;
-  top: -5px;
-  left: 47%;
-  font-size: 40px;
-  animation: twinkle 1.5s infinite alternate;
-}
-
-@keyframes twinkle {
-  from { opacity: .6; transform: scale(.9); }
-  to { opacity: 1; transform: scale(1.2); }
-}
-
-.ornaments {
-  position: absolute;
-  inset: 45px 30px 35px;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  flex-wrap: wrap;
-  pointer-events: none;
-}
-
-.ornament {
-  pointer-events: auto;
-  border: 0;
-  background: transparent;
-  font-size: 25px;
-  padding: 4px;
-  filter: drop-shadow(0 0 7px gold);
-  transition: transform .2s;
-}
-
-.ornament:hover { transform: scale(1.4); }
-
-.gifts {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: -5px;
-}
-
-.gift {
-  border: 1px solid #e7c777;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #a52e31, #5b171e);
-  color: white;
-  font-size: 38px;
-  padding: 12px;
-  box-shadow: 0 8px 12px #0007;
-}
-
-.gift:nth-child(2) {
-  background: linear-gradient(135deg, #d0a64d, #806021);
-}
-
-.gift:nth-child(3) {
-  background: linear-gradient(135deg, #176b48, #0c3828);
-}
-
-/* KAMIN */
-
-.fireplace {
-  width: 280px;
-  min-height: 220px;
-  background: linear-gradient(90deg, #4a2118, #8a4b2d, #4a2118);
-  border: 12px solid #3b211a;
-  border-radius: 8px;
-  box-shadow: 0 0 25px #0008;
-  text-align: center;
-  padding: 12px;
-  position: relative;
-}
-
-.fireplace h3 {
-  margin: 0 0 8px;
-  color: #f1d39a;
-}
-
-.fire {
-  height: 105px;
-  border: 7px solid #281714;
-  background: #180d0b;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 62px;
-  animation: firelight 1s infinite alternate;
-}
-
-@keyframes firelight {
-  from { box-shadow: 0 0 12px #ff6a00; }
-  to { box-shadow: 0 0 30px #ffb12b; }
-}
-
-.stockings {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  margin-top: 10px;
-}
-
-.stocking {
-  border: 0;
-  background: transparent;
-  font-size: 38px;
-  transition: transform .2s;
-}
-
-.stocking:hover { transform: translateY(-6px); }
-
-.clock {
-  text-align: center;
-  margin: 20px auto;
-  padding: 15px;
-  max-width: 360px;
-  border: 1px solid #d8bd7b;
-  border-radius: 15px;
-  background: #10271fd9;
-  box-shadow: 0 0 20px #0005;
-}
-
-.clock strong {
-  display: block;
-  color: #f5d58a;
-  font-size: 27px;
-  margin-top: 8px;
-}
-
-.hint {
-  text-align: center;
-  color: #f3dba8;
-  font-size: 14px;
-  margin: 15px;
-}
-
-/* XABAR OYNASI */
-
-.modal {
-  display: none;
-  position: fixed;
-  z-index: 10;
-  inset: 0;
-  background: #000b;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.modal-card {
-  max-width: 420px;
-  width: 100%;
-  padding: 25px;
-  text-align: center;
-  border: 1px solid #e3c477;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #183e30, #09251c);
-  box-shadow: 0 0 30px #d6b35c55;
-}
-
-.modal-card h2 { color: #f4d58e; }
-
-.close {
-  margin-top: 15px;
-  padding: 10px 25px;
-  border-radius: 20px;
-  border: 0;
-  background: #d7b45f;
-  color: #1b2419;
-}
-
-@media(max-width: 650px) {
-  .window {
-    position: relative;
-    top: auto;
-    right: auto;
-    margin: 20px auto;
-    width: 190px;
-    height: 150px;
-  }
-
-  .scene { gap: 20px; }
-  .tree { font-size: 175px; }
-  .tree-area { width: 250px; }
-  .fireplace { width: 250px; }
+.message button{background:#31563f;color:white;border:0;padding:10px 25px;border-radius:8px}
+.note{text-align:center;color:#f5d99a;font-size:14px}
+@media(max-width:600px){
+ .scene{min-height:650px}
+ .window{width:38%;height:135px;left:3%}
+ .clock{top:20px;right:3%;font-size:12px;padding:8px}
+ .tree{left:12%;top:185px;transform:scale(.78);transform-origin:top center}
+ .fireplace{width:39%;right:3%;bottom:35px;height:145px}
+ .fire{font-size:43px}
+ .stock{font-size:30px}
+ .gifts{left:3%;width:43%;bottom:35px}
+ .gift{font-size:35px}
 }
 </style>
 </head>
-
 <body>
 
-<!-- BOSH SAHIFA -->
-<section class="home" id="home">
-  <div class="home-tree">🎄</div>
-  <h1>Yangi yil: Sen va men</h1>
-  <p>Orzular, tilaklar va mo‘jizalar olamiga xush kelibsiz!</p>
-  <button class="main-button" onclick="openRoom()">
-    Shaxsiy archamni ochish ✨
-  </button>
+<section id="home">
+ <h1>🎄 Yangi yil: Sen va men</h1>
+ <p>Orzular, tilaklar va yangi yil mo‘jizalari olami!</p>
+ <div class="menu">
+  <button onclick="openRoom()">🎄 Shaxsiy archam</button>
+  <button onclick="alert('Umumiy archa — keyingi bosqichda!')">🌟 Umumiy archa</button>
+  <button onclick="alert('Tilak yuborish — keyingi bosqichda!')">💌 Tilak yuborish</button>
+  <button onclick="alert('Yangi yil savollari — keyingi bosqichda!')">🎯 Yangi yil savollari</button>
+ </div>
 </section>
 
-<!-- SHAXSIY XONA -->
-<section class="room" id="room">
-
-  <div class="window">
-    <div class="moon">🌙</div>
-    <div class="snow">❄ ❅ ❄ ❅ ❄ ❄ ❅ ❄</div>
+<section id="room">
+ <button class="back" onclick="goHome()">← Bosh sahifaga</button>
+ <h2 class="room-title">✨ Mening sehrli xonam ✨</h2>
+ <div class="scene">
+  <div class="window"><div class="snow" id="snow"></div></div>
+  <div class="clock">
+   <div>2027-yilgacha</div>
+   <div id="countdown">Hisoblanmoqda...</div>
   </div>
 
-  <div class="room-content">
-    <div class="topbar">
-      <button class="back-button" onclick="goHome()">← Bosh sahifa</button>
-      <span>🎄 Mening shaxsiy xonam</span>
-    </div>
-
-    <h1 class="room-title">Mening Yangi yil mo‘jizam</h1>
-
-    <div class="scene">
-
-      <div class="tree-area">
-        <div class="star">⭐</div>
-        <div class="tree">🎄</div>
-
-        <div class="ornaments">
-          <button class="ornament" onclick="showMessage('Viktorina natijasi', 'Dilnoza: 8 ta savoldan 7 tasiga to‘g‘ri javob berdi! 🌟')">🔴</button>
-          <button class="ornament" onclick="showMessage('Viktorina natijasi', 'Madina: 10 ta savoldan 9 tasiga to‘g‘ri javob berdi! ✨')">🟡</button>
-          <button class="ornament" onclick="showMessage('Viktorina natijasi', 'Aziza: 10 ta savoldan 8 tasiga to‘g‘ri javob berdi! 🎁')">🔵</button>
-          <button class="ornament" onclick="showMessage('Viktorina natijasi', 'Bu bezak yangi yil savollari natijasini bildiradi! 🎄')">🟣</button>
-        </div>
-
-        <div class="gifts">
-          <button class="gift" onclick="showMessage('Sovg‘a ichidagi tilak', 'Dilnoza: Yangi yiling quvonch, omad va go‘zal xotiralarga boy bo‘lsin! ❤️')">🎁</button>
-          <button class="gift" onclick="showMessage('Sovg‘a ichidagi tilak', 'Madina: Barcha orzularing amalga oshsin! ✨')">🎁</button>
-          <button class="gift" onclick="showMessage('Sovg‘a ichidagi tilak', 'Noma’lum do‘st: Har kuning bayramdek go‘zal bo‘lsin! 🌟')">🎁</button>
-        </div>
-      </div>
-
-      <div class="fireplace">
-        <h3>🔥 Iliq tilaklar kaminasi</h3>
-        <div class="fire">🔥</div>
-        <div class="stockings">
-          <button class="stocking" onclick="showMessage('Qizil paypoq', 'Aziza: Yangi yilda ko‘p quvonch va baxt tilayman! ❤️')">🧦</button>
-          <button class="stocking" onclick="showMessage('Yashil paypoq', 'Jasur: Yangi yil yangi imkoniyatlar olib kelsin! 💚')">🧦</button>
-          <button class="stocking" onclick="showMessage('Oltin paypoq', 'Bu yerda eng sevimli tilaklar saqlanadi! ⭐')">🧦</button>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="clock">
-      🎆 2027-yil kirib kelishiga:
-      <strong id="countdown">Hisoblanmoqda...</strong>
-    </div>
-
-    <p class="hint">
-      🎁 Sovg‘alarni, ⭐ archa bezaklarini va 🧦 paypoqlarni bosib ko‘ring!
-    </p>
+  <div class="tree">
+   <div class="star">★</div>
+   <div class="layer"></div>
+   <div class="layer"></div>
+   <div class="layer"></div>
+   <div class="trunk"></div>
+   <span class="ornament" style="top:100px;left:90px" onclick="showMessage('So‘rovnoma natijasi','Sizning yangi yil natijangiz: Umid va quvonch!')">🔴</span>
+   <span class="ornament" style="top:190px;left:35px" onclick="showMessage('So‘rovnoma natijasi','Sizning javoblaringiz archa bezagiga aylandi!')">🟡</span>
+   <span class="ornament" style="top:245px;left:155px" onclick="showMessage('So‘rovnoma natijasi','Sizning orzularingiz yangi yil archasida!')">🔵</span>
+   <span class="ornament" style="top:150px;left:185px" onclick="showMessage('So‘rovnoma natijasi','Yangi yil sizga quvonch olib kelsin!')">🟣</span>
   </div>
+
+  <div class="gifts">
+   <span class="gift" onclick="showMessage('Sizga tilak bor!','Dilnoza: Yangi yilingiz baxt va omadga to‘la bo‘lsin!')">🎁</span>
+   <span class="gift" onclick="showMessage('Sizga tilak bor!','Aziza: Barcha orzularingiz amalga oshsin!')">🎀</span>
+   <span class="gift" onclick="showMessage('Sizga tilak bor!','Do‘stingiz: Har kuningiz quvonchli o‘tsin!')">🎁</span>
+  </div>
+
+  <div class="fireplace">
+   <div class="fire">🔥</div>
+   <div class="stockings">
+    <span class="stock" onclick="showMessage('Oltin paypoq','Eng ko‘p yoqtirilgan tilaklar shu yerda bo‘ladi!')">🧦</span>
+    <span class="stock" onclick="showMessage('Qizil paypoq','Maxsus tanlangan tilaklar shu yerda bo‘ladi!')">🧦</span>
+    <span class="stock" onclick="showMessage('Yashil paypoq','Tasodifiy tanlangan tilaklar shu yerda bo‘ladi!')">🧦</span>
+   </div>
+  </div>
+  <div class="floor"></div>
+ </div>
+ <p class="note">🎁 Sovg‘alar, bezaklar va paypoqlarni bosib ko‘ring!</p>
 </section>
 
-<!-- TILAK VA NATIJA OYNASI -->
-<div class="modal" id="modal" onclick="closeOutside(event)">
-  <div class="modal-card">
-    <h2 id="modalTitle">Tilak</h2>
-    <p id="modalText"></p>
-    <button class="close" onclick="closeModal()">Yopish</button>
-  </div>
+<div class="modal" id="modal" onclick="closeMessage(event)">
+ <div class="message">
+  <h2 id="msgTitle">Tilak</h2>
+  <p id="msgText"></p>
+  <button onclick="closeMessage()">Yopish</button>
+ </div>
 </div>
 
 <script>
-function openRoom() {
-  document.getElementById("home").style.display = "none";
-  document.getElementById("room").style.display = "block";
-  window.scrollTo(0, 0);
+function openRoom(){
+ document.getElementById("home").style.display="none";
+ document.getElementById("room").style.display="block";
 }
-
-function goHome() {
-  document.getElementById("room").style.display = "none";
-  document.getElementById("home").style.display = "flex";
-  window.scrollTo(0, 0);
+function goHome(){
+ document.getElementById("room").style.display="none";
+ document.getElementById("home").style.display="flex";
 }
-
-function showMessage(title, message) {
-  document.getElementById("modalTitle").textContent = title;
-  document.getElementById("modalText").textContent = message;
-  document.getElementById("modal").style.display = "flex";
+function showMessage(title,text){
+ document.getElementById("msgTitle").textContent=title;
+ document.getElementById("msgText").textContent=text;
+ document.getElementById("modal").style.display="flex";
 }
-
-function closeModal() {
-  document.getElementById("modal").style.display = "none";
+function closeMessage(event){
+ if(!event || event.target.id==="modal"){
+  document.getElementById("modal").style.display="none";
+ }
 }
-
-function closeOutside(event) {
-  if (event.target.id === "modal") closeModal();
+function updateClock(){
+ const target=new Date("2027-01-01T00:00:00").getTime();
+ const now=new Date().getTime();
+ const diff=target-now;
+ if(diff<=0){
+  document.getElementById("countdown").textContent="🎉 Yangi yil muborak!";
+  return;
+ }
+ const days=Math.floor(diff/86400000);
+ const hours=Math.floor(diff%86400000/3600000);
+ const minutes=Math.floor(diff%3600000/60000);
+ const seconds=Math.floor(diff%60000/1000);
+ document.getElementById("countdown").textContent=
+ days+" kun "+hours+" soat "+minutes+" daq "+seconds+" son";
 }
+setInterval(updateClock,1000);
+updateClock();
 
-function updateCountdown() {
-  const target = new Date("2027-01-01T00:00:00").getTime();
-  const now = new Date().getTime();
-  const distance = target - now;
-
-  if (distance <= 0) {
-    document.getElementById("countdown").textContent =
-      "🎉 Yangi yil muborak!";
-    return;
-  }
-
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((distance / (1000 * 60)) % 60);
-  const seconds = Math.floor((distance / 1000) % 60);
-
-  document.getElementById("countdown").textContent =
-    days + " kun " + hours + " soat " +
-    minutes + " daqiqa " + seconds + " soniya";
+const snow=document.getElementById("snow");
+for(let i=0;i<35;i++){
+ const flake=document.createElement("span");
+ flake.className="flake";
+ flake.textContent="❄";
+ flake.style.left=Math.random()*100+"%";
+ flake.style.animationDuration=(3+Math.random()*5)+"s";
+ flake.style.animationDelay=Math.random()*5+"s";
+ flake.style.fontSize=(8+Math.random()*12)+"px";
+ snow.appendChild(flake);
 }
-
-updateCountdown();
-setInterval(updateCountdown, 1000);
 </script>
-
 </body>
 </html>
-
-
