@@ -409,9 +409,49 @@ countdown();setInterval(countdown,1000);
 <script src="supabase-config.js"></script>
 
 
-  <script>
-    console.log("Supabase client:", typeof supabaseClient);
-    <script>
+ 
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<script>
+async function verifyTelegramUser() {
+  if (!window.Telegram?.WebApp) {
+    console.log("Telegram Web App topilmadi");
+    return;
+  }
+
+  const tg = window.Telegram.WebApp;
+  tg.ready();
+
+  if (!tg.initData) {
+    console.log("Telegram ma'lumotlari mavjud emas");
+    return;
+  }
+
+  const { data, error } = await supabaseClient.functions.invoke(
+    "superhandler",
+    {
+      body: {
+        initData: tg.initData
+      }
+    }
+  );
+
+  if (error) {
+    console.error("Tekshiruv xatosi:", error);
+    return;
+  }
+
+  if (data?.success) {
+    console.log("Foydalanuvchi tasdiqlandi:", data.user);
+  } else {
+    console.log("Tekshiruv muvaffaqiyatsiz:", data);
+  }
+}
+
+verifyTelegramUser();
+</script>
+</body>
+
 </body>
 </html>
 
