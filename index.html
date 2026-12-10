@@ -92,6 +92,178 @@ footer{text-align:center;padding:25px;color:#d9c99e}
  .fireplace{width:95px;height:100px;font-size:35px}
  .stockings{right:5px}.stocking{font-size:28px}
 }
+
+/* UMUMIY ARCHANING HAShamatli DIZAYNI */
+.community-scene {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 30px 18px;
+  text-align: center;
+  color: #fff8e9;
+}
+
+.community-heading h2 {
+  font-size: 34px;
+  color: #f2d58b;
+  margin: 12px;
+}
+
+.community-heading p {
+  font-size: 18px;
+}
+
+.live-label {
+  display: inline-block;
+  margin: 15px;
+  padding: 9px 18px;
+  border: 1px solid #d9bd75;
+  border-radius: 30px;
+  color: #f5dfa1;
+}
+
+.live-label span {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #65e6a0;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+.community-stats {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 20px;
+}
+
+.community-stats div {
+  background: rgba(255,255,255,.08);
+  border: 1px solid #b99a55;
+  border-radius: 15px;
+  padding: 15px 25px;
+  font-size: 23px;
+}
+
+.community-stats small {
+  display: block;
+  font-size: 13px;
+}
+
+.grand-tree {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 510px;
+  margin: 25px auto;
+  border-radius: 30px;
+  background: radial-gradient(ellipse, rgba(49,112,79,.45), transparent 70%);
+  overflow: hidden;
+}
+
+.tree-star {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 48px;
+  z-index: 4;
+  filter: drop-shadow(0 0 15px gold);
+  animation: starGlow 1.8s infinite alternate;
+}
+
+.tree-crown {
+  position: absolute;
+  top: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(220px, 35vw, 320px);
+  line-height: 1;
+  z-index: 1;
+  filter: drop-shadow(0 12px 15px rgba(0,0,0,.3));
+}
+
+.tree-ornaments {
+  position: absolute;
+  inset: 105px 18% 110px;
+  z-index: 3;
+}
+
+.tree-ornament {
+  position: absolute;
+  font-size: 25px;
+  cursor: pointer;
+  filter: drop-shadow(0 0 7px gold);
+  animation: ornamentGlow 1.5s infinite alternate;
+}
+
+.tree-trunk {
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 45px;
+  height: 75px;
+  background: linear-gradient(90deg,#61351e,#a66a39,#61351e);
+  border-radius: 5px;
+  z-index: 0;
+}
+
+.tree-gifts {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  font-size: 38px;
+  z-index: 4;
+}
+
+.community-message {
+  font-size: 18px;
+  margin: 20px;
+  color: #f5dfa1;
+}
+
+.community-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.community-bottom {
+  max-width: 700px;
+  margin: 35px auto;
+  text-align: left;
+}
+
+.community-bottom h3 {
+  color: #f2d58b;
+  margin-top: 25px;
+}
+
+@keyframes starGlow {
+  from { filter: drop-shadow(0 0 5px gold); }
+  to { filter: drop-shadow(0 0 22px gold); }
+}
+
+@keyframes ornamentGlow {
+  from { filter: drop-shadow(0 0 3px gold); }
+  to { filter: drop-shadow(0 0 13px gold); }
+}
+
+@media(max-width:600px) {
+  .grand-tree {
+    height: 420px;
+  }
+  .tree-crown {
+    top: 65px;
+  }
+  .tree-ornaments {
+    inset: 105px 12% 100px;
+  }
+}
 </style>
 </head>
 <body>
